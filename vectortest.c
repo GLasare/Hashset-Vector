@@ -114,7 +114,7 @@ static void TestAt(vector *alphabet)
     char *elem = (char *) VectorNth(alphabet, i);
     *elem = tolower(*elem);
   }
-  
+
   fprintf(stdout, "\nAfter lowercase every other letter: ");
   VectorMap(alphabet, PrintChar, stdout);
 }
@@ -133,7 +133,6 @@ static void TestInsertDelete(vector *alphabet)
 {
   char ch = '-';
   int i;
-  
   for (i = 3; i < VectorLength(alphabet); i += 4) // Insert dash every 4th char 
     VectorInsert(alphabet, &ch, i);
   fprintf(stdout, "\nAfter insert dashes: ");
@@ -162,13 +161,11 @@ static void TestReplace(vector *alphabet)
 {
   int found = 0;
   char toFind = 's', toReplace = '*';
-  
   while (found < VectorLength(alphabet)) {
     found = VectorSearch(alphabet, &toFind, CompareChar, found, false);
     if (found == -1) break;
     VectorReplace(alphabet, &toReplace, found);
   }
-  
   fprintf(stdout, "\nAfter changing all %c to %c: ", toFind, toReplace);
   VectorMap(alphabet, PrintChar, stdout);
 }
@@ -386,7 +383,6 @@ static void MemoryTest()
     strcpy(questionWord, kQuestionWords[i]);
     VectorInsert(&questionWords, &questionWord, 0);  // why the ampersand? isn't questionWord already a pointer?
   }
-  
   fprintf(stdout, "Mapping over the char * vector (ask yourself: why are char **'s passed to PrintString?!!)\n");
   VectorMap(&questionWords, PrintString, stdout);
   fprintf(stdout, "Finally, destroying the char * vector.\n");
